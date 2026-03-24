@@ -1,0 +1,170 @@
+upload boston housing.csv in s3 bucket 
+allow permissions like
+use sagemaker AI
+AmazonSageMakerFullAccess
+✔ AmazonS3FullAccess
+✔ SageMakerStudioAdminIAMConsolePolicy
+✔ SageMakerStudioUserIAMConsolePolicy
+✔ IAMFullAccess (temporary)   
+  ✅ AmazonDataZoneFullAccess
+
+click set up in sagemaker 
+on left side find and click 
+NOTEBOOK --> create a notebook instance by creating a new role 
+
+🧠 What SageMaker Studio is
+Think of it like:
+
+👉 VS Code + Jupyter Notebook + ML tools inside AWS
+
+
+in that notebook instance after that in service open jupyter lab
+in jupyter lab only you can directly upload your csv file from the system here 
+by the upload option in top right 
+the run
+
+import pandas as pd
+
+data = pd.read_csv("BostonHousing.csv")
+data.head()
+
+then prepare data so, run this in next cell
+
+from sklearn.model_selection import train_test_split
+
+# Features (everything except price)
+X = data.drop("medv", axis=1)
+
+# Target (price)
+y = data["medv"]
+
+# Split data
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42
+)
+
+print("Data prepared!")
+
+
+//Preprocess data
+
+# 1. Import libraries
+import pandas as pd
+import numpy as np
+
+# 2. Load data (already done but keeping for safety)
+data = pd.read_csv("BostonHousing.csv")
+
+# 3. Check basic info
+print(data.info())
+print(data.describe())
+
+# 4. Handle missing values
+# Fill with mean (best for numeric data)
+data = data.fillna(data.mean())
+
+# 5. Separate features & target
+X = data.drop("medv", axis=1)
+y = data["medv"]
+
+# 6. Train-test split
+from sklearn.model_selection import train_test_split
+
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42
+)
+
+# 7. Feature scaling (IMPORTANT)
+from sklearn.preprocessing import StandardScaler
+
+scaler = StandardScaler()
+
+X_train = scaler.fit_transform(X_train)
+X_test = scaler.transform(X_test)
+
+print("Preprocessing completed!")
+//Train model
+from sklearn.ensemble import RandomForestRegressor
+
+rf = RandomForestRegressor(
+    n_estimators=200,
+    max_depth=10,
+    random_state=42
+)
+
+rf.fit(X_train, y_train)
+
+pred_rf = rf.predict(X_test)
+
+from sklearn.metrics import mean_squared_error, r2_score
+
+print("Random Forest MSE:", mean_squared_error(y_test, pred_rf))
+print("Random Forest R2:", r2_score(y_test, pred_rf))
+
+
+---------------------------------------------------------------------------------------
+
+Save model
+
+
+import joblib
+
+joblib.dump(rf, "model.joblib")   # or rf if that was better
+
+
+upload model to s3------------------------------------------------------
+
+import boto3
+
+s3 = boto3.client('s3')
+
+bucket_name = "your-bucket-name"   # change this
+s3.upload_file("model.joblib", bucket_name, "model/model.joblib")
+
+print("Uploaded to S3!")
+
+---------------------------------Deploy model (SageMaker way)
+import sagemaker
+from sagemaker.sklearn.model import SKLearnModel
+
+role = sagemaker.get_execution_role()
+
+model = SKLearnModel(
+    model_data=f"s3://{bucket_name}/model/model.joblib",
+    role=role,
+    entry_point="inference.py",   # we create this next
+    framework_version="1.2-1"
+)
+
+---------------------------(Create inference file) now go to file make new .py file name it inference.py
+
+paste this 
+
+import joblib
+import numpy as np
+
+def model_fn(model_dir):
+    return joblib.load(f"{model_dir}/model.joblib")
+
+def predict_fn(input_data, model):
+    return model.predict(input_data)
+-----------------------------------------------
+
+Step 5: Deploy endpoint
+predictor = model.deploy(
+    instance_type="ml.m5.large",
+    initial_instance_count=1
+)
+
+Wait 3–5 minutes
+---------------------------------------------------
+
+Step 6: Test your API
+import numpy as np
+
+sample = X_test[0].reshape(1, -1)
+
+result = predictor.predict(sample)
+
+print("Prediction:", result)
+

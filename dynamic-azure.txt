@@ -1,0 +1,12 @@
+go to create app service 
+select node 22 in runtime region central india 
+select free in pricing plan 
+create
+
+go in app seervice we just created 
+search deployment center 
+now change sign in (github) if not your
+put name 
+choose from repo 
+select main file 
+done 

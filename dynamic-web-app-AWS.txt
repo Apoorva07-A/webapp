@@ -1,0 +1,59 @@
+EC2 is basically a virtual machine in AWS that we access using SSH to deploy and run backend services.
+
+That machine can:
+
+run programs
+
+store files
+
+host web servers
+
+process requests
+
+So when you deploy your backend there:
+
+EC2 = the machine running your backend code
+
+
+first make an instance in ec2 
+create key choose RAS and then choose .pem 
+then keyvalue pair gets downloaded in downloads 
+
+in network enabling all ports
+443 80 22 3000 and anywhere 0.0.0.0/0
+make sur you do all this on mobile hotspot 
+
+Connect to EC2 using .pem
+go to folder where you stored key from there type these commands 
+
+then write powershell in downloads address line upper side of the screen (terminal opens )
+write there this
+
+
+ssh -i .\myserverkey.pem ubuntu@15.206.170.19  <----this adderess should be your public ipv4 address from the instance youve created 
+
+update server
+
+install node.js +npm+ git
+sudo apt install nodejs npm git -y
+
+then clone your repo
+git clone https://github.com/Apoorva07-A/fullstackWebApp.git
+
+cd (jo instance me naam daala h instance ka vo)
+again
+cd (jo tumhare project folder ka naam h)
+
+
+npm install
+
+node server.js
+
+http://ye wo ip address hoga jo instance me diya h:3000
+
+ab is port pe website chalne lagegi
+
+
+
+
+

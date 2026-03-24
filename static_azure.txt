@@ -1,0 +1,8 @@
+open storage account
+click static websites---- enable that
+put index file name 
+save that 
+$web 
+now uplad directly all html,css,js,images file 
+then go back 
+primary end point copy 

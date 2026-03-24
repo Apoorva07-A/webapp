@@ -1,0 +1,140 @@
+first store a .csv file in s3 bucket 
+
+glue method 
+
+open glue 
+create a database (as it is rehne do jo v selected h ) name :mydb 
+create crawler (as it is rehne do sab) create crawler
+IAM Role select pre existing Gluerole-lab
+after creating crawler
+now run crawler 
+open tables on side , you should now see tables
+
+
+
+go into atena 
+
+use athena for query not sagemaker 
+now go to the query result location edit 
+give result bucket location 
+now come back to athena window after allocating result location
+create a database in query 
+now click on the create given beside tables and views choose from it (give the location of the bucket in which the csv file present jiski tum table banana chahte ho)
+
+isme varchar nahi use hota --> string 
+
+CREATE EXTERNAL TABLE new_table_name (
+  username STRING,
+  identifier STRING,
+  first_name STRING,
+  last_name STRING
+)
+ROW FORMAT DELIMITED
+FIELDS TERMINATED BY ';'
+LOCATION 's3://usernames3b/';
+paste this query fir vo csv wali file ki table ban jayegi 
+
+ab usme quesry chala lo koi bhi 
+
+ab result bucket me jao 2026/03/13---- andar jo bhi csv file h result h apna download n show 
+
+
+
+
+
+LAB-04
+when we use serverless instead of server then 
+cloud handles:
+Server creation ✅
+Scaling ✅
+Maintenance ✅
+Security patches ✅
+
+
+-One practical scenario
+Without serverless:
+Launch EC2
+Install backend
+Configure ports
+Handle traffic
+
+With serverless:
+Upload function
+Connect API
+Done ✅
+
+
+🔹 What happens after you upload it?
+
+Think of it like this:
+
+🚀 Flow
+User does something (event)
+Cloud detects event
+Your function runs
+Function returns result
+Cloud stops it
+
+👉 No server running continuously
+
+🔹 Example 1: Login API
+Without serverless:
+Server always running
+Waiting for login requests
+With serverless:
+
+👉 Flow:
+
+User clicks login
+Request goes through API
+→ Amazon API Gateway
+It triggers your Lambda function
+Function checks DB
+Returns response
+
+
+First: What is Lambda in practice?
+
+👉 AWS Lambda is basically:
+
+A platform where you write a function → give input → run it → see output + logs
+
+open lambda choose python everything else as it is 
+now as the function below write there 
+def lambda_handler(event, context):
+
+    # 1. Addition
+    a = event.get("a", 0)
+    b = event.get("b", 0)
+    sum_result = a + b
+
+    # 2. String
+    name = event.get("name", "User")
+    greeting = "Hello " + name
+
+    # 3. Array + loop
+    numbers = event.get("numbers", [])
+    total = 0
+    for num in numbers:
+        total += num
+
+    return {
+        "sum": sum_result,
+        "greeting": greeting,
+        "array_sum": total
+    }
+
+then give the test as 
+
+{
+  "a": 5,
+  "b": 10,
+  "name": "Apoorva",
+  "numbers": [1, 2, 3, 4]
+}
+now run beside test 
+and the see execution result 
+we can see log in cloudwatch and then use it to debug 
+
+more is s3 select done by 
+

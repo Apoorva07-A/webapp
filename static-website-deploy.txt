@@ -1,0 +1,11 @@
+first have a folder of the project
+
+create a bucket in the s3 (uncheck block all public access) + acl allow karo 
+
+upload all project files /not the folder itself but all the files in the bucket 
+
+in properties tab ,enable"staic website hosting" and set your index.html file 
+
+then in objects tab check all files -> actions -> make public using acl
+
+after that go to properties and open the url from it last

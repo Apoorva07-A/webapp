@@ -1,0 +1,99 @@
+open a resourse 
+click create
+on search bar ------> function app
+choose flex
+fill details 
+create
+
+inside function app
+click function (left side)
+
+
+click azure portal click html 
+
+now write these functions 
+
+to add 
+
+module.exports = async function (context, req) {
+
+    const a = parseInt(req.body.a);
+    const b = parseInt(req.body.b);
+
+    if (!isNaN(a) && !isNaN(b)) {
+        context.res = {
+            body: `Sum is: ${a + b}`
+        };
+    } else {
+        context.res = {
+            body: "Send a and b in body"
+        };
+    }
+};
+
+in test and run input
+the write in body
+
+{
+  "a": 10,
+  "b": 20
+}
+
+
+for get request
+
+
+module.exports = async function (context, req) {
+
+    const a = parseInt(req.query.a);
+    const b = parseInt(req.query.b);
+
+    if (!isNaN(a) && !isNaN(b)) {
+        context.res = {
+            body: `Sum is: ${a + b}`
+        };
+    } else {
+        context.res = {
+            body: "Provide a and b in query like ?a=10&b=20"
+        };
+    }
+};
+
+
+
+http--get kardo 
+
+parameter dedo
+
+run
+
+
+
+
+
+ Sort Array (GET request)
+ Paste this code:
+module.exports = async function (context, req) {
+
+    const numbers = req.query.numbers;
+
+    if (numbers) {
+        const arr = numbers.split(',').map(Number);
+
+        // sort ascending
+        arr.sort((a, b) => a - b);
+
+        context.res = {
+            body: `Sorted array: ${arr}`
+        };
+    } else {
+        context.res = {
+            body: "Provide numbers like ?numbers=5,2,9,1"
+        };
+    }
+};
+How to run (VERY SIMPLE)
+In browser OR Test panel:
+?numbers=5,2,9,1
+ Output you’ll see
+Sorted array: 1,2,5,9

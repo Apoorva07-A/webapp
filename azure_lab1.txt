@@ -1,0 +1,26 @@
+in azure active directory 
+the roles are chosen before login unlike 
+explore what we can see in each the roles
+-developer
+-admin
+-user
+
+
+
+
+
+LAB-3
+in azure there is blob storage
+
+
+first create a resource 
+then  in that create a storage account  allowing blob public acces and blob key public acces permissions
+then from left drop down create container havin blob access (not do privatename ke baad neeche jo second cheeze poochi ja rahi h waha blob bharna h)
+
+upload the csv file in container 
+click on uploaded csv file then copy the url given 
+
+now g to sql database
+create server  
+allow azure server access in server
+create database 
